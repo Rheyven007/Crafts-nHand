@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crafts 'n Hand — Prints. Arts. Crafts.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  /* Add this to your CSS to make Phosphor icons work */
+  .ph-fill, .ph-bold{vertical-align: middle;}
+  :root{
+    --sage-dark:#4B5D45;
+    --sage:#93A788;
+    --sage-mid:#7C9074;
+    --sage-light:#DCE4D6;
+    --cream:#FBF8F1;
+    --gold:#D9A441;
+    --clay:#C97B63;
+    --ink:#33402E;
+    --white:#ffffff;
+    --radius-lg:28px;
+    --radius-md:18px;
+    --shadow-soft:0 10px 30px rgba(75,93,69,0.15);
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Nunito', sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:'Baloo 2', cursive; color:var(--sage-dark); line-height:1.15;}
+  .script{font-family:'Caveat', cursive;}
+  a{text-decoration:none; color:inherit;}
+  img{max-width:100%; display:block;}
+  ul{list-style:none;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+  .eyebrow{
+    font-family:'Caveat', cursive;
+    font-size:1.4rem;
+    color:var(--clay);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:6px;
+  }
+  section{position:relative; padding:100px 0;}
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:14px 28px;
+    border-radius:100px;
+    font-family:'Baloo 2', cursive;
+    font-weight:600;
+    font-size:1rem;
+    cursor:pointer;
+    border:2px solid transparent;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+  }
+  .btn-primary{background:var(--sage-dark); color:var(--white); box-shadow:0 8px 20px rgba(75,93,69,.35);}
+  .btn-primary:hover{transform:translateY(-3px) rotate(-1deg); box-shadow:0 12px 24px rgba(75,93,69,.45);}
+  .btn-outline{background:transparent; border-color:var(--sage-dark); color:var(--sage-dark);}
+  .btn-outline:hover{background:var(--sage-dark); color:var(--white); transform:translateY(-3px) rotate(1deg);}
+  .btn-light{background:var(--white); color:var(--sage-dark);}
+  .btn-light:hover{transform:translateY(-3px) rotate(-1deg);}
+
+  /* sparkle svg helper */
+  .sparkle{position:absolute; opacity:.7; pointer-events:none;}
+
+  /* ===== NAV ===== */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(251,248,241,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(75,93,69,0.08);
+    transition:box-shadow .3s ease;
+  }
+  header.scrolled{box-shadow:0 6px 20px rgba(75,93,69,.08);}
+  nav{
+    max-width:var(--maxw); margin:0 auto; padding:14px 28px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .logo{display:flex; align-items:center; gap:10px; font-family:'Baloo 2'; font-weight:800; color:var(--sage-dark); font-size:1.35rem;}
+  .logo-mark{width:38px; height:38px; object-fit:cover; border-radius: 50%;}
+  .nav-links{display:flex; gap:30px; align-items:center;}
+  .nav-links a{font-weight:700; font-size:.95rem; color:var(--ink); position:relative; padding:4px 0;}
+  .nav-links a::after{content:''; position:absolute; left:0; bottom:-2px; width:0; height:2px; background:var(--clay); transition:width .25s ease;}
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{margin-left:8px;}
+  .burger{display:none;}
+  .nav-pull{
+    display:none;
+    position:fixed; top:50%; right:0; transform:translateY(-50%);
+    width:32px; height:64px; background:var(--sage-dark); color:var(--cream);
+    border:none; border-radius:14px 0 0 14px; z-index:101; cursor:pointer;
+    align-items:center; justify-content:center;
+    box-shadow:-4px 4px 14px rgba(75,93,69,.3);
+    transition:right .35s ease, background .25s ease;
+  }
+  .nav-pull:hover{background:var(--clay);}
+  .nav-pull i{font-size:1.1rem; transition:transform .35s ease;}
+  .nav-pull.open i{transform:rotate(180deg);}
+  .nav-overlay{
+    display:none; position:fixed; inset:0; background:rgba(51,64,46,.35);
+    z-index:98; opacity:0; pointer-events:none; transition:opacity .3s ease;
+  }
+  .nav-overlay.open{opacity:1; pointer-events:auto;}
+
+  /* ===== HERO ===== */
+  .hero{
+    padding:170px 0 110px;
+    position:relative;
+    background:
+      radial-gradient(circle at 85% 10%, rgba(147,167,136,.25), transparent 45%),
+      radial-gradient(circle at 5% 90%, rgba(217,164,65,.18), transparent 40%);
+  }
+  .hero-inner{display:grid; grid-template-columns:1.1fr .9fr; gap:60px; align-items:center;}
+  .hero h1{font-size:clamp(2.5rem, 5vw, 4rem); margin-bottom:18px;}
+  .hero h1 .accent{color:var(--clay); position:relative; display:inline-block;}
+  .hero p.lead{font-size:1.15rem; max-width:480px; color:var(--sage-mid); margin-bottom:34px; font-weight:600;}
+  .hero-ctas{display:flex; gap:16px; flex-wrap:wrap; margin-bottom:20px;}
+  .hero-scroll{
+    font-family:'Caveat', cursive; font-size:1.3rem; color:var(--sage-dark);
+    display:flex; align-items:center; gap:8px; margin-top:20px;
+  }
+  .bounce{animation:bounce 1.8s infinite;}
+  @keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(6px);}}
+
+  .hero-visual{position:relative; height:440px;}
+  .polaroid{
+    position:absolute; background:white; padding:12px 12px 34px; border-radius:8px;
+    box-shadow:0 16px 30px rgba(75,93,69,.25); width:190px;
+  }
+  .polaroid .frame{width:100%; aspect-ratio:1/1; border-radius:4px; overflow:hidden;}
+  .polaroid .frame img{width:100%; height:100%; object-fit:cover;}
+  .polaroid .cap{font-family:'Caveat'; font-size:1.15rem; text-align:center; margin-top:8px; color:var(--sage-dark);}
+  .p1{top:0; left:10%; transform:rotate(-8deg); z-index:2; background:var(--sage-light);}
+  .p1 .frame{background:var(--sage);}
+  .p2{top:120px; left:44%; transform:rotate(6deg); z-index:3;}
+  .p2 .frame{background:var(--gold);}
+  .p3{top:250px; left:6%; transform:rotate(4deg); z-index:1; width:150px;}
+  .p3 .frame{background:var(--clay);}
+  .washi{
+    position:absolute; height:34px; width:140px; background:repeating-linear-gradient(45deg, var(--sage) 0 10px, var(--sage-mid) 10px 20px);
+    opacity:.85; border-radius:3px; box-shadow:0 4px 10px rgba(0,0,0,.1);
+  }
+  .w1{top:60px; left:60%; transform:rotate(20deg);}
+
+  /* ===== STATS ===== */
+  .stats{background:var(--sage-dark); color:var(--cream); padding:60px 0;}
+  .stats-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:20px; text-align:center;}
+  .stat h3{color:var(--gold); font-size:2.6rem;}
+  .stat p{font-weight:700; opacity:.85; font-size:.95rem; letter-spacing:.3px;}
+  .trusted-label{text-align:center; font-family:'Caveat'; font-size:1.3rem; color:var(--sage-light); margin-bottom:24px; opacity:.9; grid-column: 1 / -1;}
+
+  /* ===== ABOUT ===== */
+  .about .wrap{display:grid; grid-template-columns:.9fr 1.1fr; gap:60px; align-items:center;}
+  .about-visual{
+    position:relative; background:var(--sage-light); border-radius:var(--radius-lg);
+    padding:40px; min-height:340px; display:flex; align-items:center; justify-content:center;
+  }
+  .about-visual .badge{
+    width:220px; height:220px; border-radius:50%;
+    box-shadow:var(--shadow-soft);
+    transform:rotate(-3deg); object-fit:cover;
+  }
+  .about h2{font-size:2.3rem; margin-bottom:18px;}
+  .about p{margin-bottom:16px; color:#54634d; font-size:1.05rem; line-height:1.7;}
+  .about-points{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:26px 0;}
+  .about-points li{display:flex; gap:10px; align-items:flex-start; font-weight:700; color:var(--sage-dark); font-size:.95rem;}
+  .check{width:22px; height:22px; border-radius:50%; background:var(--gold); color:white; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:.8rem;}
+
+  /* ===== SERVICES ===== */
+  .services{background:var(--white);}
+  .section-head{text-align:center; max-width:640px; margin:0 auto 56px;}
+  .section-head h2{font-size:2.4rem;}
+  .section-head p{color:var(--sage-mid); font-weight:600; margin-top:10px;}
+  .card-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:26px;}
+  .service-card{
+    background:var(--cream); border-radius:var(--radius-md); padding:32px 26px; position:relative;
+    border:2px solid transparent; transition:transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+  }
+  .service-card:hover{transform:translateY(-8px); border-color:var(--sage); box-shadow:var(--shadow-soft);}
+  .service-icon{
+    width:56px; height:56px; border-radius:16px; background:var(--sage-dark); color:white;
+    display:flex; align-items:center; justify-content:center; font-size:1.5rem; margin-bottom:18px;
+  }
+  .service-card h3{font-size:1.25rem; margin-bottom:10px;}
+  .service-card p{color:#5a6a53; font-size:.95rem; line-height:1.6; margin-bottom:14px;}
+  .service-card ul{font-size:.88rem; color:var(--sage-mid); font-weight:700; display:flex; flex-wrap:wrap; gap:6px;}
+  .service-card ul li{background:var(--sage-light); padding:4px 10px; border-radius:20px;}
+
+  /* ===== WHY CHOOSE US ===== */
+  .why{background:var(--sage-dark); color:var(--cream); position:relative; overflow:hidden;}
+  .why .section-head h2{color:var(--white);}
+  .why .section-head p{color:var(--sage-light);}
+  .why-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:24px;}
+  .why-card{
+    background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); border-radius:var(--radius-md);
+    padding:28px 22px; text-align:center; transition:background .25s ease, transform .25s ease;
+  }
+  .why-card:hover{background:rgba(255,255,255,.12); transform:translateY(-6px);}
+  .why-card .num{font-family:'Caveat'; font-size:2rem; color:var(--gold); display:block; margin-bottom:8px;}
+  .why-card h4{color:var(--white); font-size:1.1rem; margin-bottom:8px;}
+  .why-card p{font-size:.9rem; color:var(--sage-light); line-height:1.6;}
+
+  /* ===== FACEBOOK FEED ===== */
+  #facebook-feed{background:var(--white);}
+  /* Auto-sizing embed grid: every card is forced into a fixed aspect ratio box
+     (via CSS aspect-ratio), and the iframe is stretched to fill it with
+     position:absolute. This means any new .post or .reel card you add will
+     automatically size itself correctly — no manual width/height tweaking. */
+  .posts-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));
+    gap:26px;
+    margin-bottom:36px;
+  }
+  .reels-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));
+    gap:26px;
+    margin-bottom:36px;
+  }
+  .fb-post-embed{
+    background:transparent; overflow:hidden; position:relative; width:100%;
+  }
+  .fb-post-embed iframe{
+    position:absolute; inset:0; width:100%; height:100%; border:none;
+  }
+  /* Facebook posts (photo/text) -> landscape-ish 4:3 card, spans full width */
+  .fb-post-embed.post{aspect-ratio:4/3;max-width:580px; margin:0 auto;border-radius: 24px;}
+  /* Facebook reels -> forced portrait 9:16, same size no matter how many you add */
+  .fb-post-embed.reel{aspect-ratio:9/16; max-width:280px; margin:0 auto; border-radius: 24px;}
+
+
+  /* ===== PORTFOLIO ===== */
+  .gallery-grid{
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:20px;
+  }
+  .gallery-item{
+    border-radius:var(--radius-md); overflow:hidden; box-shadow:var(--shadow-soft);
+    aspect-ratio:1/1;
+  }
+  .gallery-item img{width:100%; height:100%; object-fit:cover;}
+
+  /* ===== TESTIMONIALS ===== */
+  .testimonials{background:var(--sage-light);}
+  .t-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:26px;}
+  .t-card{
+    background:var(--white); border-radius:var(--radius-md); padding:30px 26px; box-shadow:var(--shadow-soft);
+    position:relative;
+  }
+  .t-quote{font-size:2.2rem; color:var(--gold); font-family:'Baloo 2'; line-height:0; }
+  .t-card p{margin:14px 0 20px; color:#4d5b46; line-height:1.65; font-size:.98rem;}
+  .t-person{display:flex; align-items:center; gap:12px;}
+  .t-avatar{width:44px; height:44px; border-radius:50%; background:var(--sage); color:white; display:flex; align-items:center; justify-content:center; font-family:'Baloo 2'; font-weight:700;}
+  .t-person h5{font-size:.95rem; color:var(--sage-dark);}
+  .t-person span{font-size:.8rem; color:var(--sage-mid); font-weight:700;}
+
+  /* ===== FAQ ===== */
+  .faq-list{max-width:760px; margin:0 auto;}
+  .faq-item{border-bottom:2px solid var(--sage-light); padding:22px 0;}
+  .faq-q{
+    display:flex; justify-content:space-between; align-items:center; cursor:pointer;
+    font-family:'Baloo 2'; font-weight:600; font-size:1.08rem; color:var(--sage-dark);
+  }
+  .faq-q .plus{font-size:1.5rem; color:var(--clay); transition:transform .3s ease; flex-shrink:0; margin-left:14px;}
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0; overflow:hidden; transition:max-height .35s ease, padding .35s ease;}
+  .faq-item.open .faq-a{max-height:200px; padding-top:14px;}
+  .faq-a p{color:#5a6a53; line-height:1.65; font-size:.97rem;}
+
+  /* ===== BLOG / NEWS ===== */
+  .news-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:26px;}
+  .news-card{background:var(--white); border-radius:var(--radius-md); overflow:hidden; box-shadow:var(--shadow-soft); transition:transform .3s ease;}
+  .news-card:hover{transform:translateY(-6px);}
+  .news-thumb{height:180px; display:flex; align-items:center; justify-content:center; font-size:2.4rem; overflow:hidden; position:relative;}
+  .news-thumb img{width:100%; height:100%; object-fit:cover; display:block;}
+  .n1{background:var(--sage);} .n2{background:var(--gold);} .n3{background:var(--clay);}
+  .news-body{padding:22px;}
+  .news-date{font-family:'Caveat'; color:var(--clay); font-size:1.1rem;}
+  .news-body h4{margin:6px 0 10px; font-size:1.1rem;}
+  .news-body p{color:#5a6a53; font-size:.92rem; line-height:1.6; margin-bottom:14px;}
+  .news-link{font-weight:800; font-size:.88rem; color:var(--sage-dark);}
+
+  /* ===== CONTACT ===== */
+  .contact{background:var(--sage-dark); color:var(--cream); position:relative; overflow:hidden;}
+  .contact .wrap{display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:flex-start; position:relative; z-index:1;}
+  .contact h2{color:var(--white); font-size:2.2rem; margin-bottom:14px;}
+  .contact p.lead{color:var(--sage-light); font-weight:600; margin-bottom:30px;}
+  .contact-info{display:flex; flex-direction:column; gap:18px;}
+  .contact-info li{display:flex; gap:14px; align-items:center; font-weight:700;}
+  .c-icon{width:44px; height:44px; border-radius:50%; background:rgba(255,255,255,.12); display:flex; align-items:center; justify-content:center; font-size:1.15rem; flex-shrink:0;}
+  .social-row{display:flex; gap:12px; margin-top:26px;}
+  .social-row a{width:44px; height:44px; border-radius:50%; background:rgba(255,255,255,.12); display:flex; align-items:center; justify-content:center; font-size:1.3rem; transition:background .25s ease, transform .25s ease;}
+  .social-row a:hover{background:var(--gold); transform:translateY(-4px);}
+  .contact-form{background:var(--cream); border-radius:var(--radius-lg); padding:34px; color:var(--ink); box-shadow:var(--shadow-soft);}
+  .contact-form h3{margin-bottom:18px; font-size:1.3rem;}
+  .form-row{margin-bottom:16px;}
+  .form-row label{display:block; font-weight:800; font-size:.85rem; margin-bottom:6px; color:var(--sage-dark);}
+  .form-row input, .form-row textarea, .form-row select{
+    width:100%; padding:12px 14px; border-radius:10px; border:2px solid var(--sage-light);
+    font-family:'Nunito'; font-size:.95rem; background:white; color:var(--ink); resize:vertical;
+    transition:border-color .2s ease;
+  }
+  .form-row input:focus, .form-row textarea:focus, .form-row select:focus{outline:none; border-color:var(--sage);}
+  .form-two{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .form-msg{margin-top:14px; font-weight:700; font-size:.9rem; color:var(--sage-dark); display:none;}
+
+  /* ===== FOOTER ===== */
+  footer{background:#3A4736; color:var(--sage-light); padding:56px 0 24px;}
+  .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; padding-bottom:36px; border-bottom:1px solid rgba(255,255,255,.1);}
+  .footer-logo{display:flex; align-items:center; gap:10px; font-family:'Baloo 2'; font-weight:800; color:white; font-size:1.25rem; margin-bottom:12px;}
+  .footer-col h5{color:white; font-family:'Baloo 2'; font-size:1rem; margin-bottom:16px;}
+  .footer-col ul li{margin-bottom:10px; font-size:.92rem;}
+  .footer-col ul li a:hover{color:var(--gold);}
+  .footer-bottom{padding-top:22px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:.85rem; opacity:.8;}
+
+  /* scroll reveal */
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:980px){
+    .hero-inner{grid-template-columns:1fr;}
+    .hero-visual{height:340px; margin-top:20px;}
+    .about .wrap{grid-template-columns:1fr;}
+    .about-visual{order:-1;}
+    .card-grid, .why-grid, .t-grid, .news-grid, .stats-grid{grid-template-columns:repeat(2,1fr);}
+    .stats .wrap{grid-template-columns:repeat(2,1fr); row-gap:30px;}
+    .contact .wrap{grid-template-columns:1fr;}
+  }
+  @media (max-width:720px){
+    .nav-links{
+      position:fixed; top:88px; right:16px; left:auto;
+      width:max-content; min-width:210px; max-width:260px;
+      max-height:calc(100vh - 120px); overflow-y:auto;
+      background:var(--cream); flex-direction:column; align-items:stretch;
+      padding:22px 22px 24px; gap:16px;
+      border-radius:22px;
+      box-shadow:0 20px 44px rgba(51,64,46,.25);
+      transform:translateX(130%) scale(.94); transform-origin:top right;
+      opacity:0; transition:transform .35s ease, opacity .3s ease;
+      z-index:99; pointer-events:none;
+    }
+    .nav-links.open{transform:translateX(0) scale(1); opacity:1; pointer-events:auto;}
+    .nav-links a{white-space:nowrap;}
+    .nav-links li:last-child{margin-top:6px; padding-top:14px; border-top:1px solid var(--sage-light);}
+    .nav-links .nav-cta{width:100%; justify-content:center;}
+    .nav-pull{display:flex;}
+    .nav-overlay{display:block;}
+    .nav-cta{margin-left:0;}
+    section{padding:70px 0;}
+    .card-grid, .why-grid, .t-grid, .news-grid, .posts-grid{grid-template-columns:1fr;}
+    .reels-grid{grid-template-columns:repeat(2,1fr);}
+    .gallery-grid{grid-template-columns:repeat(2, 1fr); gap:12px;}
+    .form-two{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+  }
+</style>
+</head>
+<body>
+
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+<!-- ===== HEADER / NAV ===== -->
+<header id="siteHeader">
+  <nav>
+    <a href="#home" class="logo"><img src="images/logo.png" alt="Crafts 'n Hand logo" class="logo-mark">Crafts 'n Hand</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact" >Get in Touch</a></li>
+    </ul>
+    <button class="nav-pull" id="navPull" aria-label="Open menu"><i class="ph-bold ph-caret-left"></i></button>
+  </nav>
+  <div class="nav-overlay" id="navOverlay"></div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section id="home" class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow"><i class="ph-fill ph-sparkle"></i> Handmade with love, printed with care <i class="ph-fill ph-sparkle"></i></p>
+      <h1>Prints. Arts. Crafts.<br>And <span class="accent">everything</span> in between. <i class="ph-fill ph-heart" style="color:var(--sage)"></i></h1>
+      <p class="lead">Your neighborhood nook for Instax-inspired prints, beaded treasures, keychains & all the little paper-and-thread projects your heart's set on.</p>
+      <div class="hero-ctas">
+        <a href="#services" class="btn btn-primary">See What We Offer</a>
+        <a href="#contact" class="btn btn-outline">Get a Quote</a>
+      </div>
+      <p class="hero-scroll">Scroll down to see the goods <span class="bounce"><i class="ph-bold ph-arrow-down"></i></span></p>
+    </div>
+    <div class="hero-visual">
+      <div class="washi w1"></div>
+      <div class="polaroid p1"><div class="frame"><img src="images/13.jpg" alt="Handmade beaded bracelets"></div><div class="cap">bracelets</div></div>
+      <div class="polaroid p2"><div class="frame"><img src="images/16.jpg" alt="Instax-style photo prints"></div><div class="cap">instax prints</div></div>
+      <div class="polaroid p3"><div class="frame"><img src="images/11.jpg" alt="Custom acrylic keychains"></div><div class="cap">keychains</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS / TRUSTED BY ===== -->
+<section class="stats">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="stats-grid">
+        <p class="trusted-label">— trusted by crafty & sentimental hearts around town —</p>
+        <div class="stat"><h3 data-count="500">0</h3><p>Happy Customers</p></div>
+        <div class="stat"><h3 data-count="12">0</h3><p>Products &amp; Services</p></div>
+        <div class="stat"><h3 data-count="1200">0</h3><p>Orders Completed</p></div>
+        <div class="stat"><h3 data-count="3">0</h3><p>Years of Crafting</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about" class="about">
+  <div class="wrap">
+    <div class="about-visual reveal">
+      <img src="images/logo.png" alt="Crafts 'n Hand Logo" class="badge">
+    </div>
+    <div class="about-copy reveal">
+      <p class="eyebrow">🌿 About Us</p>
+      <h2>A little crafting corner with a big soft spot for details</h2>
+      <p>Crafts 'n Hand started as a hobby table full of scissors, beads, and half-finished bracelets — and grew into your go-to spot for prints, paper crafts, and handmade keepsakes.</p>
+      <p>We believe the nicest gifts are the ones made with hands, not just machines. Every keychain, print, and beaded charm that leaves our table is checked, packed, and sent off with care.</p>
+      <ul class="about-points" style="font-size:1rem;">
+        <li><span class="check"><i class="ph-bold ph-check"></i></span> Handmade & customizable</li>
+        <li><span class="check"><i class="ph-bold ph-check"></i></span> Fast turnaround</li>
+        <li><span class="check"><i class="ph-bold ph-check"></i></span> Affordable pricing</li>
+        <li><span class="check"><i class="ph-bold ph-check"></i></span> Friendly service</li>
+      </ul>
+      <a href="#services" class="btn btn-primary">Explore Our Offerings</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="services" class="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow"><i class="ph-fill ph-heart"></i> What We Offer</p>
+      <h2>Products &amp; Services</h2>
+      <p>From printing needs to beaded treasures — everything crafted 'n handled with care.</p>
+    </div>
+    <div class="card-grid">
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="ph-fill ph-camera"></i></div>
+        <h3>Photo Prints</h3>
+        <p>Instax-inspired pictures, photo acrylic keychains and other photo prints to hold onto your favorite moments.</p>
+        <ul><li>Instax Prints</li><li>Acrylic Keychain</li><li>Other Prints</li></ul>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="ph-fill ph-printer"></i></div>
+        <h3>Print &amp; Document Services</h3>
+        <p>Printing, xerox, scanning, document typing, invitation layout and laminating — all under one roof.</p>
+        <ul><li>Print</li><li>Xerox</li><li>Scan</li><li>Laminate</li></ul>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="ph-fill ph-bookmark-simple"></i></div>
+        <h3>Bookmarks &amp; Keychains</h3>
+        <p>Laminated & magnetic bookmarks, laminated keychains, and Spotify-inspired keychains made just for you.</p>
+        <ul><li>Bookmarks</li><li>Magnetic</li><li>Laminated Keychain</li></ul>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="ph-fill ph-flower"></i></div>
+        <h3>Beaded Bracelets</h3>
+        <p>Fairy bracelets, beaded bracelets, and Spotify-inspired bracelets strung bead by bead.</p>
+        <ul><li>Fairy Bracelets</li><li>Beaded Bracelets</li><li>Spotify Inspired</li></ul>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="ph-fill ph-device-mobile"></i></div>
+        <h3>Phone Charms</h3>
+        <p>Flower phone charms and full beaded phone charms, with or without a name attached.</p>
+        <ul><li>Flower Charms</li><li>Full Beaded</li><li>With Name</li></ul>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="ph-fill ph-tag"></i></div>
+        <h3>Stickers &amp; More</h3>
+        <p>Custom stickers and other small crafty add-ons to sweeten any planner, laptop, or gift.</p>
+        <ul><li>Stickers</li><li>Custom Add-ons</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FACEBOOK FEED ===== -->
+<section id="facebook-feed">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow"><i class="ph-fill ph-facebook-logo"></i> From Our Page</p>
+      <h2>Latest on Socials</h2>
+      <p>See what we've been up to on our Facebook page. Follow us for updates, new products, and behind-the-scenes content!</p>
+    </div>
+    <div class="posts-grid">
+      <div class="fb-post-embed post reveal"><iframe src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fweb.facebook.com%2Fpermalink.php%3Fstory_fbid%3Dpfbid02P9Txqz15PCus56WV8WGfX2vFCBVJ8GNP6HwW6fJVdRU6phKEBs4JMRkTZDDY1A8jl%26id%3D61554899294976&show_text=true&width=500" width="500" height="250" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe></div>
+
+      <div class="fb-post-embed post reveal"><iframe src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fweb.facebook.com%2Fpermalink.php%3Fstory_fbid%3Dpfbid0jNiBnU24HmFZCWk1bpTFZ64cXFtXaAeM1wyuWv3RsDACjjdg8TyyGqCTaxSnEddUl%26id%3D61554899294976&show_text=true&width=500" width="500" height="250" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe></div>
+    </div>
+
+    <div class="reels-grid">
+      <div class="fb-post-embed reel reveal"><iframe src="https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fweb.facebook.com%2Freel%2F1547858310078327%2F&show_text=false&width=267&t=0" width="267" height="476" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowFullScreen="true"></iframe></div>
+
+      <div class="fb-post-embed reel reveal"><iframe src="https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fweb.facebook.com%2Freel%2F1198675489027806%2F&show_text=false&width=267&t=0" width="267" height="476" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowFullScreen="true"></iframe></div>
+
+      <div class="fb-post-embed reel reveal"><iframe src="https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fweb.facebook.com%2Freel%2F1281338590141470%2F&show_text=false&width=267&t=0" width="267" height="476" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowFullScreen="true"></iframe></div>
+    </div>
+
+
+  </div>
+</section>
+
+<!-- ===== WHY CHOOSE US ===== -->
+<section class="why">
+  <div class="sparkle" style="top:40px; right:60px; font-size:2rem;">✦</div>
+  <div class="sparkle" style="bottom:60px; left:40px; font-size:1.4rem;">✦</div>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow"><i class="ph-fill ph-sparkle"></i> Why Choose Us</p>
+      <h2>Crafted with care, chosen for a reason</h2>
+      <p>Here's what keeps our customers coming back for more.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <span class="num"><i class="ph-fill ph-scissors"></i></span>
+        <h4>Handcrafted Quality</h4>
+        <p>Every piece is made and checked by hand — no rushed, careless work.</p>
+      </div>
+      <div class="why-card reveal">
+        <span class="num"><i class="ph-fill ph-timer"></i></span>
+        <h4>Quick Turnaround</h4>
+        <p>Most orders are ready within a day or two, so you're never left waiting.</p>
+      </div>
+      <div class="why-card reveal">
+        <span class="num"><i class="ph-fill ph-paint-brush"></i></span>
+        <h4>Fully Customizable</h4>
+        <p>Colors, names, sizes — tell us your vision and we'll bring it to life.</p>
+      </div>
+      <div class="why-card reveal">
+        <span class="num"><i class="ph-fill ph-money"></i></span>
+        <h4>Budget Friendly</h4>
+        <p>Quality crafts and prints that won't leave your wallet feeling sorry.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PORTFOLIO / GALLERY ===== -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="gallery-grid">
+      <div class="gallery-item reveal"><img src="images/1.jpg" alt="Gallery image 1"></div>
+      <div class="gallery-item reveal"><img src="images/2.jpg" alt="Gallery image 2"></div>
+      <div class="gallery-item reveal"><img src="images/3.jpg" alt="Gallery image 3"></div>
+      <div class="gallery-item reveal"><img src="images/4.jpg" alt="Gallery image 4"></div>
+      <div class="gallery-item reveal"><img src="images/5.jpg" alt="Gallery image 5"></div>
+      <div class="gallery-item reveal"><img src="images/6.jpg" alt="Gallery image 6"></div>
+      <div class="gallery-item reveal"><img src="images/7.jpg" alt="Gallery image 7"></div>
+      <div class="gallery-item reveal"><img src="images/8.jpg" alt="Gallery image 8"></div>
+      <div class="gallery-item reveal"><img src="images/9.jpg" alt="Gallery image 9"></div>
+      <div class="gallery-item reveal"><img src="images/10.jpg" alt="Gallery image 10"></div>
+      <div class="gallery-item reveal"><img src="images/11.jpg" alt="Gallery image 11"></div>
+      <div class="gallery-item reveal"><img src="images/12.jpg" alt="Gallery image 12"></div>
+      <div class="gallery-item reveal"><img src="images/13.jpg" alt="Gallery image 13"></div>
+      <div class="gallery-item reveal"><img src="images/14.jpg" alt="Gallery image 14"></div>
+      <div class="gallery-item reveal"><img src="images/15.jpg" alt="Gallery image 15"></div>
+      <div class="gallery-item reveal"><img src="images/16.jpg" alt="Gallery image 16"></div>
+      <div class="gallery-item reveal"><img src="images/17.jpg" alt="Gallery image 17"></div>
+      <div class="gallery-item reveal"><img src="images/18.jpg" alt="Gallery image 18"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section id="testimonials" class="testimonials">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow"><i class="ph-fill ph-chat-circle-dots"></i> Kind Words</p>
+      <h2>What Our Customers Say</h2>
+    </div>
+    <div class="t-grid">
+      <div class="t-card reveal">
+        <div class="t-quote"><i class="ph-fill ph-quotes"></i></div>
+        <p>Ordered a set of Instax prints for my room wall and they turned out so crisp! Super affordable too.</p>
+        <div class="t-person">
+          <div class="t-avatar">M</div>
+          <div><h5>Mika R.</h5><span>Repeat Customer</span></div>
+        </div>
+      </div>
+      <div class="t-card reveal">
+        <div class="t-quote"><i class="ph-fill ph-quotes"></i></div>
+        <p>My Spotify-inspired bracelet was exactly like the reference photo I sent. Sobrang ganda ng finish!</p>
+        <div class="t-person">
+          <div class="t-avatar">J</div>
+          <div><h5>Jhen A.</h5><span>Verified Buyer</span></div>
+        </div>
+      </div>
+      <div class="t-card reveal">
+        <div class="t-quote"><i class="ph-fill ph-quotes"></i></div>
+        <p>Needed same-day invitation printing and they delivered on time with zero hassle. Highly recommend!</p>
+        <div class="t-person">
+          <div class="t-avatar">C</div>
+          <div><h5>Carlo D.</h5><span>Event Organizer</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow"><i class="ph-fill ph-question"></i> Good to Know</p>
+      <h2>Frequently Asked Questions</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal open">
+        <div class="faq-q">How long does an order usually take? <span class="plus"><i class="ph-bold ph-plus"></i></span></div>
+        <div class="faq-a"><p>Most small items like keychains, bookmarks, and prints are ready within 1–2 days. Beaded custom pieces may take 2–4 days depending on design complexity.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q">Can I request a custom design? <span class="plus"><i class="ph-bold ph-plus"></i></span></div>
+        <div class="faq-a"><p>Yes! Send us a reference photo, color palette, or idea and we'll do our best to recreate or adapt it for you.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q">What sizes can you print? <span class="plus"><i class="ph-bold ph-plus"></i></span></div>
+        <div class="faq-a"><p>We print any size up to Long for regular prints, and up to A4 for xerox and document services.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q">Do you accept rush orders? <span class="plus"><i class="ph-bold ph-plus"></i></span></div>
+        <div class="faq-a"><p>We do our best to accommodate rush requests — just message us your deadline and we'll let you know if it's doable.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q">How do I pay and receive my order? <span class="plus"><i class="ph-bold ph-plus"></i></span></div>
+        <div class="faq-a"><p>We accept GCash and cash on hand for pickup. Delivery/meetup options can be arranged upon order confirmation.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NEWS / BLOG (optional) ===== -->
+<section class="news">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow"><i class="ph-fill ph-newspaper"></i> Fresh off the Table</p>
+      <h2>Latest from Crafts 'n Hand</h2>
+    </div>
+    <div class="news-grid">
+      <div class="news-card reveal">
+        <div class="news-thumb n1"><img src="images/12.jpg" alt="Spotify-inspired charm sets" loading="lazy"></div>
+        <div class="news-body">
+          <span class="news-date">July 12, 2026</span>
+          <h4>New: Spotify-Inspired Charm Sets</h4>
+          <p>Turn your favorite song into a wearable keychain or bracelet — now available in 3 new bead colors.</p>
+          <a href="#contact" class="news-link">Order Now <i class="ph-bold ph-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="news-card reveal">
+        <div class="news-thumb n2"><img src="images/7.jpg" alt="Behind the beads process" loading="lazy"></div>
+        <div class="news-body">
+          <span class="news-date">June 28, 2026</span>
+          <h4>Behind the Beads: Our Process</h4>
+          <p>A peek into how each fairy bracelet is strung, checked, and packed before it reaches you.</p>
+          <a href="#contact" class="news-link">Read More <i class="ph-bold ph-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="news-card reveal">
+        <div class="news-thumb n3"><img src="images/16.jpg" alt="Faster xerox and print turnaround" loading="lazy"></div>
+        <div class="news-body">
+          <span class="news-date">June 10, 2026</span>
+          <h4>Faster Xerox & Print Turnaround</h4>
+          <p>We've streamlined our printing station — same-day service now available for most requests.</p>
+          <a href="#contact" class="news-link">Learn More →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" class="contact">
+  <div class="sparkle" style="top:30px; left:40px; font-size:1.8rem;">✦</div>
+  <div class="wrap">
+    <div class="contact-copy reveal" style="font-size:1.05rem;">
+      <p class="eyebrow" style="color:var(--gold);"><i class="ph-fill ph-envelope-simple"></i> Let's Get Crafting</p>
+      <h2>Get in Touch</h2>
+      <p class="lead">Got an idea, a bulk order, or just want to say hi? Send us a message — we usually reply within the day.</p>
+      <ul class="contact-info">
+        <li><span class="c-icon"><i class="ph-fill ph-map-pin"></i></span> Prenza Lian, Batangas, PH</li>
+        <li><span class="c-icon"><i class="ph-fill ph-phone"></i></span> 0963 772 7440</li>
+        <li><span class="c-icon"><i class="ph-fill ph-envelope"></i></span> hello@craftsnhand.com</li>
+        <li><span class="c-icon"><i class="ph-fill ph-clock"></i></span> Mon–Sat, 9AM–6PM</li>
+      </ul>
+      <div class="social-row">
+        <a href="https://web.facebook.com/profile.php?id=61554899294976" target="_blank" rel="noopener" aria-label="Facebook"><i class="ph-fill ph-facebook-logo"></i></a>
+        <a href="https://www.tiktok.com/@reheeeeeyn" target="_blank" rel="noopener" aria-label="TikTok"><i class="ph-fill ph-tiktok-logo"></i></a>
+      </div>
+    </div>
+    <form class="contact-form reveal" id="contactForm">
+      <h3>Send a Quote Request</h3>
+      <div class="form-two">
+        <div class="form-row"><label for="name">Name</label><input id="name" required placeholder="Your name"></div>
+        <div class="form-row"><label for="phone">Phone / IG</label><input id="phone" required placeholder="09xx or @handle"></div>
+      </div>
+      <div class="form-row">
+        <label for="interest">I'm interested in</label>
+        <select id="interest">
+          <option>Photo Prints</option>
+          <option>Print / Xerox / Scan</option>
+          <option>Bookmarks & Keychains</option>
+          <option>Beaded Bracelets</option>
+          <option>Phone Charms</option>
+          <option>Other / Custom</option>
+        </select>
+      </div>
+      <div class="form-row"><label for="msg">Tell us about it</label><textarea id="msg" rows="4" required placeholder="Design, quantity, deadline..."></textarea></div>
+      <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Send Message <i class="ph-fill ph-scissors"></i></button>
+      <p class="form-msg" id="formMsg">Thanks! We'll get back to you soon 💚</p>
+    </form>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo"><img src="images/logo.png" alt="Crafts 'n Hand logo" class="logo-mark">Crafts 'n Hand</div>
+        <p style="font-size:.92rem; line-height:1.6; max-width:280px;">Prints. Arts. Crafts. And everything in between. Made by hand, sent with heart. <i class="ph-fill ph-heart" style="color:var(--sage-light)"></i></p>
+      </div>
+      <div class="footer-col">
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Products</h5>
+        <ul>
+          <li><a href="#services">Photo Prints</a></li>
+          <li><a href="#services">Bookmarks</a></li>
+          <li><a href="#services">Beaded Bracelets</a></li>
+          <li><a href="#services">Phone Charms</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li>Prenza Lian, Batangas, PH</li>
+          <li>0963 772 7440</li>
+          <li>hello@craftsnhand.com</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Crafts 'n Hand. All rights reserved.</span>
+     
+    </div>
+  </div>
+</footer>
+
+<script>
+  // header scroll shadow
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // mobile nav
+  const navPull = document.getElementById('navPull');
+  const navLinks = document.getElementById('navLinks');
+  const navOverlay = document.getElementById('navOverlay');
+  function toggleNav(){
+    navLinks.classList.toggle('open');
+    navPull.classList.toggle('open');
+    navOverlay.classList.toggle('open');
+  }
+  function closeNav(){
+    navLinks.classList.remove('open');
+    navPull.classList.remove('open');
+    navOverlay.classList.remove('open');
+  }
+  navPull.addEventListener('click', toggleNav);
+  navOverlay.addEventListener('click', closeNav);
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', closeNav));
+
+  // faq accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.querySelector('.faq-q').addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, {threshold:0.15});
+  revealEls.forEach(el => io.observe(el));
+
+  // count up stats
+  const stats = document.querySelectorAll('.stat h3');
+  let counted = false;
+  const statsSection = document.querySelector('.stats');
+  const statsIO = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting && !counted) {
+        counted = true;
+        stats.forEach(stat => {
+          const target = +stat.getAttribute('data-count');
+          let cur = 0;
+          const step = Math.max(1, Math.ceil(target/60));
+          const t = setInterval(() => {
+            cur += step;
+            if (cur >= target) { cur = target; clearInterval(t); }
+            stat.textContent = cur + (target >= 100 ? '+' : '');
+          }, 25);
+        });
+      }
+    });
+  }, {threshold:0.4});
+  statsIO.observe(statsSection);
+
+  // contact form
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('formMsg').style.display = 'block';
+    this.reset();
+    setTimeout(() => document.getElementById('formMsg').style.display = 'none', 4000);
+  });
+</script>
+</body>
+</html>
