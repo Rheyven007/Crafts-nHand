@@ -1,0 +1,1 @@
+ALTER TABLE products ADD COLUMN materials_care VARCHAR(1500) NOT NULL DEFAULT '';

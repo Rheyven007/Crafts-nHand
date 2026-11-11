@@ -1,0 +1,13 @@
+{
+  "name": "crafts-n-hand-modern-checks",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Development-only checks for the PHP/JavaScript storefront; no Node production runtime required",
+  "engines": {"node": ">=22.12"},
+  "scripts": {
+    "test:dom": "node tests/modern-dom.cjs",
+    "test:browser": "node tests/modern-browser.cjs",
+    "test:syntax": "node --check public/assets/js/app.js && node tests/php-syntax.cjs"
+  },
+  "devDependencies": {"jsdom": "31.0.0", "php-parser": "3.7.0", "playwright": "1.62.1"}
+}

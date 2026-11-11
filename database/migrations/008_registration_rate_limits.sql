@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS rate_limits (
+ fingerprint CHAR(64) PRIMARY KEY,
+ attempts INT NOT NULL DEFAULT 0,
+ started_at DATETIME NOT NULL
+) ENGINE=InnoDB;

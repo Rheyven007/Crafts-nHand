@@ -1,0 +1,11 @@
+ALTER TABLE chat_messages ADD COLUMN product_id INT NULL, ADD FOREIGN KEY(product_id) REFERENCES products(id);
+UPDATE chat_messages m JOIN chat_threads t ON t.id=m.thread_id JOIN (SELECT thread_id,MIN(id) AS first_id FROM chat_messages GROUP BY thread_id) first_message ON first_message.first_id=m.id SET m.product_id=t.product_id WHERE t.product_id IS NOT NULL;
+INSERT INTO chat_messages(thread_id,sender_id,body,product_id) SELECT t.id,t.customer_id,'',t.product_id FROM chat_threads t WHERE t.product_id IS NOT NULL AND NOT EXISTS(SELECT 1 FROM chat_messages m WHERE m.thread_id=t.id);
+CREATE TEMPORARY TABLE chat_merge_map AS SELECT customer_id,MIN(id) AS canonical_id FROM chat_threads GROUP BY customer_id;
+INSERT INTO chat_reads(thread_id,user_id,message_id) SELECT map.canonical_id,r.user_id,MIN(r.message_id) FROM chat_reads r JOIN chat_threads t ON t.id=r.thread_id JOIN chat_merge_map map ON map.customer_id=t.customer_id GROUP BY map.canonical_id,r.user_id ON DUPLICATE KEY UPDATE message_id=LEAST(chat_reads.message_id,VALUES(message_id));
+UPDATE chat_messages m JOIN chat_threads t ON t.id=m.thread_id JOIN chat_merge_map map ON map.customer_id=t.customer_id SET m.thread_id=map.canonical_id;
+DELETE r FROM chat_reads r JOIN chat_threads t ON t.id=r.thread_id JOIN chat_merge_map map ON map.customer_id=t.customer_id WHERE r.thread_id<>map.canonical_id;
+DELETE t FROM chat_threads t JOIN chat_merge_map map ON map.customer_id=t.customer_id WHERE t.id<>map.canonical_id;
+UPDATE chat_threads t SET t.product_id=NULL,t.updated_at=COALESCE((SELECT MAX(created_at) FROM chat_messages WHERE thread_id=t.id),t.updated_at);
+ALTER TABLE chat_threads ADD UNIQUE KEY one_chat_per_customer(customer_id);
+DROP TEMPORARY TABLE chat_merge_map;
